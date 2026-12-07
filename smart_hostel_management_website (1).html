@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Smart Hostel Management System — a connected digital platform for students, wardens and administrators.">
+<title>Smart Hostel Management System</title>
+<style>
+:root{--navy:#10213b;--blue:#3867e8;--cyan:#dff5f5;--ink:#17243a;--muted:#66758b;--bg:#f5f7fb;--white:#fff;--line:#e6ebf2;--green:#16856b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;color:var(--navy);letter-spacing:-.4px}.brand span{color:var(--blue)}
+nav{display:flex;gap:18px;align-items:center}nav a{font-size:13px;text-decoration:none;color:var(--muted);font-weight:650}nav a:hover{color:var(--blue)}
+.menu{display:none;border:0;background:#edf2ff;padding:8px 12px;border-radius:10px;font-size:20px}
+.hero{background:radial-gradient(circle at 85% 20%,#426ce8 0,transparent 28%),linear-gradient(125deg,#10213b,#1d3c69);color:white;padding:86px 22px 78px}
+.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:45px;align-items:center}
+.eyebrow{color:#a9c4ff;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.05;letter-spacing:-2px;margin:14px 0 20px}
+.hero p{max-width:620px;color:#dce7ff;font-size:18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;border-radius:12px;padding:12px 19px;font-weight:750;font-size:14px;background:white;color:var(--navy)}
+.btn.outline{border:1px solid #91a9d0;background:transparent;color:white}
+.hero-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:25px;border-radius:22px;box-shadow:0 25px 70px #07152c55}
+.hero-card .big{font-size:46px;font-weight:850;color:#fff}.hero-card small{color:#cbd9f5}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.mini{background:#ffffff15;border-radius:12px;padding:13px;font-size:13px}
+section{max-width:1120px;margin:auto;padding:72px 22px}
+.section-head{max-width:680px;margin-bottom:30px}.kicker{color:var(--blue);font-size:12px;font-weight:850;letter-spacing:1.7px;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-1px;line-height:1.15;margin:8px 0 12px;color:var(--navy)}
+.section-head p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #20385b08}
+.card h3{margin:8px 0 6px;font-size:18px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:14px}
+.icon{width:42px;height:42px;border-radius:13px;background:#edf2ff;display:grid;place-items:center;font-size:21px}
+.problem-band{background:#eaf0fb;border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.problem-band h3{margin:0 0 8px;color:var(--navy)}.problem-band p{margin:0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}
+.step{background:white;border:1px solid var(--line);padding:20px;border-radius:16px;position:relative}
+.step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:white;font-weight:800;margin-bottom:12px}
+.step h3{font-size:16px;margin:0 0 5px}.step p{font-size:13px;color:var(--muted);margin:0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{display:flex;gap:13px;background:white;padding:17px;border:1px solid var(--line);border-radius:15px}
+.feature b{display:block;color:var(--navy);font-size:15px}.feature span{font-size:13px;color:var(--muted)}
+.timeline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#10213b;padding:22px;border-radius:18px;color:white}
+.pill{padding:9px 13px;border-radius:999px;background:#ffffff18;font-size:13px;font-weight:700}.arrow{color:#9bb7ff}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.role{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.role h3{font-size:16px;margin:8px 0}.role p{font-size:13px;color:var(--muted);margin:0}
+.data-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:550px;font-size:14px}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line)}th{color:var(--navy);background:#f5f7fb}
+.safety{background:#e9f7f3;border-radius:20px;padding:25px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.safety div{font-size:13px;color:#315d54}.safety b{display:block;color:#12624f;margin-bottom:4px}
+.demo{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;grid-template-columns:.8fr 1.2fr;gap:24px}
+.demo form{display:grid;gap:12px}.demo label{font-size:13px;font-weight:700;color:var(--navy)}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d9e1ec;border-radius:10px;font:inherit;font-size:14px}
+textarea{min-height:90px;resize:vertical}.submit{background:var(--blue);color:white;border:0;border-radius:10px;padding:12px;font-weight:800;cursor:pointer}
+.status{background:#f4f7fc;border-radius:14px;padding:18px}.status h3{margin-top:0}.status-item{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.status-item:last-child{border:0}
+.impact{background:linear-gradient(120deg,#eaf0ff,#e8f8f5);border-radius:22px;padding:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.impact h3{color:var(--navy);margin:0 0 5px}.impact p{margin:0;color:var(--muted);font-size:14px}
+footer{background:#10213b;color:#dce7ff;padding:40px 22px;text-align:center}footer strong{font-size:20px}footer p{font-size:13px;color:#aebfdf}
+@media(max-width:800px){nav{display:none;position:absolute;top:60px;left:0;right:0;background:white;padding:18px 22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.hero-inner{grid-template-columns:1fr}.hero-card{max-width:440px}.grid,.feature-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.roles{grid-template-columns:repeat(2,1fr)}.safety{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){section{padding:54px 18px}.hero{padding:65px 18px}.grid,.feature-grid,.steps,.roles,.problem-band,.demo,.impact{grid-template-columns:1fr}.safety{grid-template-columns:1fr 1fr}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">SMART<span>HOSTEL</span></div><button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav>
+<a href="#about">About</a><a href="#solution">Solution</a><a href="#features">Features</a><a href="#workflow">How it works</a><a href="#security">Safety</a><a href="#demo">Demo</a>
+</nav></div></header>
+<main>
+<div class="hero"><div class="hero-inner"><div><div class="eyebrow">A smarter way to manage hostel life</div><h1>One connected system.<br>Better hostel living.</h1><p>A student-centred digital platform that brings room records, complaints, notices, fee information and visitor management together in one place.</p><div class="actions"><a class="btn" href="#solution">Explore the solution →</a><a class="btn outline" href="#features">View features</a></div></div>
+<div class="hero-card"><small>THE BIG IDEA</small><div class="big">One platform</div><p>For students, wardens and administrators.</p><div class="mini-grid"><div class="mini">🏠<br><b>Room records</b></div><div class="mini">🛠️<br><b>Complaints</b></div><div class="mini">📢<br><b>Notices</b></div><div class="mini">👥<br><b>Visitors</b></div></div></div></div></div>
+
+<section id="about"><div class="section-head"><div class="kicker">01 / The challenge</div><h2>Hostel services should work together.</h2><p>Everyday hostel processes are often managed separately. This can lead to repeated follow-ups, scattered information and slow updates.</p></div>
+<div class="problem-band"><div><h3>What is the problem?</h3><p>Students may not know whom to contact or whether a complaint was received. Wardens handle repeated questions and manual registers. Administrators may have difficulty finding accurate information.</p></div><div><h3>What is the opportunity?</h3><p>Bring these services into one simple, transparent digital platform—with less paperwork, faster responses and a clearer experience for everyone.</p></div></div></section>
+
+<section id="solution"><div class="section-head"><div class="kicker">02 / Proposed solution</div><h2>Different views, one shared platform.</h2><p>Each user gets the tools and information needed for their role.</p></div><div class="grid">
+<div class="card"><div class="icon">🎓</div><h3>Student portal</h3><p>Submit requests, view notices, check fee status and track progress.</p></div>
+<div class="card"><div class="icon">🧑‍💼</div><h3>Warden dashboard</h3><p>Manage complaints, approvals, visitor entries and room-related tasks.</p></div>
+<div class="card"><div class="icon">🗂️</div><h3>Admin panel</h3><p>Maintain central records, reports, role management and controlled access.</p></div>
+</div></section>
+
+<section id="workflow"><div class="section-head"><div class="kicker">03 / How it works</div><h2>Simple from sign-in to resolution.</h2><p>Every request has an owner, a status and a visible history.</p></div><div class="steps">
+<div class="step"><h3>Sign in</h3><p>Users log in with a verified account and see features based on their role.</p></div>
+<div class="step"><h3>Make a request</h3><p>A student selects a service, enters details and submits it.</p></div>
+<div class="step"><h3>Route it</h3><p>The system sends the request to the responsible staff member.</p></div>
+<div class="step"><h3>Track it</h3><p>The student sees status updates until the request is closed.</p></div>
+</div></section>
+
+<section id="features"><div class="section-head"><div class="kicker">04 / Key features</div><h2>Everyday hostel services in one place.</h2></div><div class="feature-grid">
+<div class="feature"><div class="icon">🛏️</div><div><b>Room & student records</b><span>Room occupancy, student profiles and allocation history.</span></div></div>
+<div class="feature"><div class="icon">🛠️</div><div><b>Complaint tracking</b><span>Categories, priority, responsibility and resolution records.</span></div></div>
+<div class="feature"><div class="icon">📢</div><div><b>Notices & announcements</b><span>Official updates with audience and date information.</span></div></div>
+<div class="feature"><div class="icon">💳</div><div><b>Fee information</b><span>Fee schedules, payment status and receipts where supported.</span></div></div>
+<div class="feature"><div class="icon">🚪</div><div><b>Visitor management</b><span>Visitor details and approval status according to hostel policy.</span></div></div>
+<div class="feature"><div class="icon">📊</div><div><b>Reports & overview</b><span>Consistent records and useful operational reports for management.</span></div></div>
+</div></section>
+
+<section><div class="section-head"><div class="kicker">05 / Complaint journey</div><h2>Clear progress. Fewer repeated questions.</h2><p>Students can follow a complaint from submission to feedback.</p></div><div class="timeline"><span class="pill">1. Submit</span><span class="arrow">→</span><span class="pill">2. Prioritise</span><span class="arrow">→</span><span class="pill">3. Assign</span><span class="arrow">→</span><span class="pill">4. Resolve</span><span class="arrow">→</span><span class="pill">5. Feedback</span></div></section>
+
+<section><div class="section-head"><div class="kicker">06 / User roles</div><h2>Access based on responsibility.</h2><p>Users should only see the information and actions needed for their role.</p></div><div class="roles">
+<div class="role"><div class="icon">🎓</div><h3>Student</h3><p>View own profile and room details, submit and track requests, and read notices.</p></div>
+<div class="role"><div class="icon">🧑‍💼</div><h3>Warden</h3><p>Review assigned requests, manage permitted approvals and publish hostel updates.</p></div>
+<div class="role"><div class="icon">🗃️</div><h3>Administrator</h3><p>Manage users, rooms, categories, reports and system settings.</p></div>
+<div class="role"><div class="icon">🔧</div><h3>Maintenance staff</h3><p>View assigned facility tasks and update work progress.</p></div>
+</div></section>
+
+<section><div class="section-head"><div class="kicker">07 / Database blueprint</div><h2>Organised information behind the platform.</h2><p>A structured database makes information easier to validate, search and report.</p></div><div class="data-box"><table><thead><tr><th>Record</th><th>Example information stored</th></tr></thead><tbody>
+<tr><td><b>Student</b></td><td>Student ID, name, contact, course, room assignment and account status</td></tr>
+<tr><td><b>Room</b></td><td>Room ID, block, capacity, occupancy and availability</td></tr>
+<tr><td><b>Complaint</b></td><td>Complaint ID, student ID, category, description, priority, status and timestamps</td></tr>
+<tr><td><b>Notice</b></td><td>Notice ID, title, message, audience, publisher and publish date</td></tr>
+<tr><td><b>Payment / Visitor</b></td><td>Separate records for fee transactions and visitor entry approvals</td></tr>
+</tbody></table></div></section>
+
+<section id="security"><div class="section-head"><div class="kicker">08 / Responsible technology</div><h2>Safety, privacy and reliability matter.</h2></div><div class="safety">
+<div><b>🔐 Access control</b>Role-based permissions and secure authentication.</div>
+<div><b>🛡️ Data protection</b>Collect only necessary information and restrict access.</div>
+<div><b>🧾 Audit trail</b>Record important approvals and status changes.</div>
+<div><b>☁️ Reliability</b>Back up data, validate inputs and show clear errors.</div>
+<div><b>👩‍💼 Human oversight</b>Keep sensitive decisions with authorised staff.</div>
+</div></section>
+
+<section id="demo"><div class="section-head"><div class="kicker">09 / Interface concept</div><h2>Try a sample complaint form.</h2><p>This is a front-end demonstration only. It does not send or store requests.</p></div><div class="demo">
+<form id="complaintForm"><div><label for="category">Complaint category</label><select id="category" required><option value="">Choose a category</option><option>Room maintenance</option><option>Water supply</option><option>Electricity</option><option>Cleanliness</option><option>Other</option></select></div>
+<div><label for="description">Describe the issue</label><textarea id="description" placeholder="Enter a short description..." required></textarea></div>
+<div><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>Urgent</option></select></div><button class="submit" type="submit">Submit sample request</button></form>
+<div class="status"><h3>Request tracking preview</h3><div class="status-item">🟢 <b>Submitted</b><br><span class="muted">Your request is received.</span></div><div class="status-item">🔵 <b>Assigned</b><br><span class="muted">Responsible staff member is assigned.</span></div><div class="status-item">⚪ <b>In progress</b><br><span class="muted">Work is being carried out.</span></div><div class="status-item">⚪ <b>Resolved</b><br><span class="muted">The request is closed after resolution.</span></div><p id="demoMessage" class="muted" aria-live="polite"></p></div>
+</div></section>
+
+<section><div class="section-head"><div class="kicker">10 / Rollout & impact</div><h2>Start small. Improve with feedback.</h2></div><div class="grid">
+<div class="card"><h3>1. Pilot</h3><p>Test with one hostel block and a small group of students and staff.</p></div>
+<div class="card"><h3>2. Improve</h3><p>Collect feedback, fix confusing screens and refine request categories.</p></div>
+<div class="card"><h3>3. Expand & measure</h3><p>Add more blocks and track resolution time, pending requests, repeat complaints and user satisfaction.</p></div>
+</div><div style="height:18px"></div><div class="impact">
+<div><h3>For students</h3><p>Clearer communication, easier access to services and visible request progress.</p></div>
+<div><h3>For staff</h3><p>Less repetitive coordination and a prioritised view of work.</p></div>
+<div><h3>For management</h3><p>More consistent records and useful operational reports.</p></div>
+</div></section>
+</main>
+<footer><strong>SMART HOSTEL MANAGEMENT SYSTEM</strong><p>A better hostel experience begins with making everyday services simple.</p><p>Project concept website · Thank you</p></footer>
+<script>
+document.getElementById('complaintForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const category=document.getElementById('category').value;
+ const priority=document.getElementById('priority').value;
+ document.getElementById('demoMessage').textContent='Demo only: your '+category.toLowerCase()+' request ('+priority.toLowerCase()+' priority) is shown as submitted. No data was saved or sent.';
+});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
+</script>
+</body>
+</html>
